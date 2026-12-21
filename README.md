@@ -7,7 +7,6 @@
 
   <p>
     <a href="https://github.com/gomzkov/worth-knowing/stargazers"><img src="https://img.shields.io/github/stars/gomzkov/worth-knowing?style=flat&color=111827" alt="GitHub stars"></a>
-    <a href="https://skills.sh"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-111827" alt="Works with Claude Code, Cursor and Codex"></a>
     <a href="https://github.com/gomzkov/worth-knowing/commits/main"><img src="https://img.shields.io/github/last-commit/gomzkov/worth-knowing?color=111827" alt="Last commit"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111827.svg" alt="MIT license"></a>
   </p>
