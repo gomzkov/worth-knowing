@@ -30,7 +30,7 @@ The problem is that useful details often sit just outside the question you knew 
 Every few substantive replies, your AI adds one short, practical piece of knowledge about the domain already in front of you.
 
 ```bash
-npx @gomzkov/worth-knowing
+npx skills add gomzkov/worth-knowing
 ```
 
 ## How it works
@@ -78,40 +78,31 @@ The different mechanisms are intentional. Each agent gets the smallest supported
 
 ## Install
 
-Run the interactive installer with Node.js 22 or newer:
-
 ```bash
-npx @gomzkov/worth-knowing
+npx skills add gomzkov/worth-knowing
 ```
 
-Choose:
+This uses the open [skills](https://skills.sh) CLI, which installs the skill for Claude Code, Cursor, Codex, and the other agents it supports. Pick the agents and scope when prompted, or add `-g -y` for a global install with no prompts.
 
-1. Claude Code, Cursor, Codex, or all three
-2. A global installation or the current project
+### Exact cadence for Claude Code (optional)
 
-Existing settings and instruction files are preserved. Running the installer again refreshes the managed files without creating duplicate configuration.
-
-### Non-interactive install
-
-For scripts and dotfile setup:
+The skill on its own is model-paced. For an exact "every third prompt" cadence in Claude Code, or a marked `AGENTS.md` block for Codex, use the full installer (Node.js 22 or newer):
 
 ```bash
 npx @gomzkov/worth-knowing install --agent all --scope global
 ```
 
-Supported values:
-
-- `--agent claude|cursor|codex|all`
-- `--scope global|project`
-
-### Platform notes
-
-- **Claude Code:** installs the skill and an exact-cadence hook. Start a new session after installing.
-- **Cursor project scope:** installs an always-applied project rule and the skill.
-- **Cursor global scope:** installs the personal skill. Cursor decides when to load it, so cadence is approximate.
-- **Codex:** installs the skill and adds a clearly marked block to the applicable `AGENTS.md`.
+`--agent` takes `claude`, `cursor`, `codex`, or `all`; `--scope` takes `global` or `project`. Leave both out to choose interactively. Existing settings are preserved, and running it again refreshes the managed files without duplicating configuration. Start a new Claude Code session afterwards.
 
 ## Uninstall
+
+If you installed with the skills CLI:
+
+```bash
+npx skills remove worth-knowing
+```
+
+If you used the full installer:
 
 ```bash
 npx @gomzkov/worth-knowing uninstall
@@ -127,7 +118,7 @@ npx @gomzkov/worth-knowing uninstall --agent all --scope global --yes
 
 ## Tune Claude Code cadence
 
-Set these environment variables before starting Claude Code:
+These apply to the hook from the full installer. Set them before starting Claude Code:
 
 | Variable | Default | Effect |
 |---|---:|---|
