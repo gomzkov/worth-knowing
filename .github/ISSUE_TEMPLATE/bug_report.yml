@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible installer or behavior problem
+description: Report a problem with the skill
 title: "[Bug] "
 labels: ["bug"]
 body:
@@ -9,8 +9,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Version
-      placeholder: "0.1.0"
+      label: Installed on
+      placeholder: "commit or date installed"
     validations:
       required: true
   - type: dropdown
@@ -40,7 +40,7 @@ body:
     id: description
     attributes:
       label: What happened?
-      description: Include the command, expected result, and actual result.
+      description: Include what you asked, what you expected, and what the agent did.
     validations:
       required: true
   - type: textarea

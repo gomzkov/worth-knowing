@@ -4,18 +4,7 @@
   <p><strong>Learn the domain while you work in it.</strong></p>
 
   <p>
-    <a href="https://www.npmjs.com/package/@gomzkov/worth-knowing"><img src="https://img.shields.io/npm/v/@gomzkov/worth-knowing.svg?color=111827" alt="npm version"></a>
-    <a href="https://github.com/gomzkov/worth-knowing/actions/workflows/ci.yml"><img src="https://github.com/gomzkov/worth-knowing/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111827.svg" alt="MIT license"></a>
-    <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-111827.svg" alt="Node.js 22 or newer"></a>
-  </p>
-
-  <p>
-    <a href="#how-it-works">How it works</a> •
-    <a href="#examples">Examples</a> •
-    <a href="#install">Install</a> •
-    <a href="#uninstall">Uninstall</a> •
-    <a href="#safety">Safety</a>
   </p>
 </div>
 
@@ -25,17 +14,25 @@ The fastest way to learn a domain is to spend time working in it.
 
 The problem is that useful details often sit just outside the question you knew to ask. A default that changes an implementation. A limit you only discover in production. The origin of a convention that suddenly makes the whole system easier to understand.
 
-**Worth Knowing adds those details while you work.**
+**Worth Knowing adds those details while you work.** Every few substantive replies, your AI adds one short, practical piece of knowledge about the domain already in front of you.
 
-Every few substantive replies, your AI adds one short, practical piece of knowledge about the domain already in front of you.
+## Install
 
 ```bash
 npx skills add gomzkov/worth-knowing
 ```
 
+This uses the open [skills](https://skills.sh) CLI, which installs the skill for Claude Code, Cursor, Codex and the other agents it supports. Add `-g -y` for a global install with no prompts.
+
+To remove it:
+
+```bash
+npx skills remove worth-knowing
+```
+
 ## How it works
 
-Worth Knowing is a small behavior layer for Claude Code, Cursor, and Codex. It waits until the answer is complete, then occasionally adds one useful detail:
+Worth Knowing is a single [skill](SKILL.md). It waits until the answer is complete, then occasionally adds one useful detail:
 
 > **Worth knowing:** A JWT travels with every authenticated request, so adding claims increases bandwidth on every call and can eventually hit proxy header limits.
 
@@ -47,16 +44,6 @@ Each detail is:
 - **Worth remembering later.** Defaults, limits, numbers, mechanisms, origins, use cases, and conventions.
 
 It does not browse the web, call another service, or interrupt the answer. If there is nothing useful to add, it stays quiet.
-
-### Platform behavior
-
-| Agent | Installation | Cadence |
-|---|---|---|
-| Claude Code | `UserPromptSubmit` hook plus a portable skill | Exact, every third prompt by default |
-| Cursor | Project rule or personal skill | Model-paced |
-| Codex | Marked `AGENTS.md` instruction plus a portable skill | Model-paced |
-
-The different mechanisms are intentional. Each agent gets the smallest supported integration that fits how it loads persistent instructions.
 
 ## Examples
 
@@ -75,80 +62,6 @@ The different mechanisms are intentional. Each agent gets the smallest supported
 ### History
 
 > **Worth knowing:** The QWERTY layout was shaped by early typewriter mechanics, which is why modern keyboards still carry constraints from machines with physical typebars.
-
-## Install
-
-```bash
-npx skills add gomzkov/worth-knowing
-```
-
-This uses the open [skills](https://skills.sh) CLI, which installs the skill for Claude Code, Cursor, Codex, and the other agents it supports. Pick the agents and scope when prompted, or add `-g -y` for a global install with no prompts.
-
-### Exact cadence for Claude Code (optional)
-
-The skill on its own is model-paced. For an exact "every third prompt" cadence in Claude Code, or a marked `AGENTS.md` block for Codex, use the full installer (Node.js 22 or newer):
-
-```bash
-npx @gomzkov/worth-knowing install --agent all --scope global
-```
-
-`--agent` takes `claude`, `cursor`, `codex`, or `all`; `--scope` takes `global` or `project`. Leave both out to choose interactively. Existing settings are preserved, and running it again refreshes the managed files without duplicating configuration. Start a new Claude Code session afterwards.
-
-## Uninstall
-
-If you installed with the skills CLI:
-
-```bash
-npx skills remove worth-knowing
-```
-
-If you used the full installer:
-
-```bash
-npx @gomzkov/worth-knowing uninstall
-```
-
-The uninstaller removes only Worth Knowing files, its Claude Code hook entry, and its marked Codex instruction block. Other hooks, settings, skills, rules, and `AGENTS.md` content stay untouched.
-
-For non-interactive removal:
-
-```bash
-npx @gomzkov/worth-knowing uninstall --agent all --scope global --yes
-```
-
-## Tune Claude Code cadence
-
-These apply to the hook from the full installer. Set them before starting Claude Code:
-
-| Variable | Default | Effect |
-|---|---:|---|
-| `WORTH_KNOWING_EVERY` | `3` | Make a reply eligible every N prompts |
-| `WORTH_KNOWING_DISABLE` | `0` | Set to `1` to mute without uninstalling |
-| `WORTH_KNOWING_STATE_DIR` | system temp directory | Override where session counters are stored |
-
-Silent turns add no context. Eligible turns inject one short instruction, and the model can still skip the line when it would be forced or repetitive.
-
-## Safety
-
-- Zero runtime dependencies.
-- No install or postinstall script. Nothing changes until you explicitly run the CLI.
-- The hook never executes, saves, or interpolates prompt text.
-- Session IDs are reduced to safe filename characters before they touch the filesystem.
-- Writes are atomic and existing configuration is merged instead of replaced.
-- Managed-file symlinks are rejected rather than followed.
-- Install and uninstall are idempotent and covered by a local self-test.
-
-## Development
-
-```bash
-npm ci
-npm test
-npm pack --dry-run
-```
-
-The package is built from strict TypeScript. `npm test` compiles the installer and exercises global and project install/uninstall flows for all supported agents inside a temporary directory.
-
-The release workflow checks the version tag and publishes through npm trusted publishing. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local and release workflows.
 
 ## License
 
