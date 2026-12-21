@@ -1,4 +1,6 @@
 <div align="center">
+  <img src="assets/feather.png" alt="Worth Knowing" width="128" height="128">
+
   <h1>worth knowing</h1>
 
   <p><strong>Learn the domain while you work in it.</strong></p>
